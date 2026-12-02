@@ -49,19 +49,19 @@ userSchema.pre('validate', function (next) {
     next();
 });
 
-// --- Hash password before saving ---
+// Hash password before saving 
 userSchema.pre('save', async function (next) {
     if (!this.isModified('password')) return next();
     this.password = await bcrypt.hash(this.password, 12);
     next();
 });
 
-// --- Compare password ---
+//  Compare password 
 userSchema.methods.isPassCorrect = async function (candidatePassword) {
     return bcrypt.compare(candidatePassword, this.password);
 };
 
-// --- Generate Access Token (short-lived) ---
+// Generate Access Token (short-lived) 
 userSchema.methods.generateAccessToken = function () {
     return jwt.sign(
         { _id: this._id, role: this.role },
@@ -70,7 +70,7 @@ userSchema.methods.generateAccessToken = function () {
     );
 };
 
-// --- Generate Refresh Token (long-lived) ---
+// Generate Refresh Token (long-lived) 
 userSchema.methods.generateRefreshToken = function () {
     return jwt.sign(
         { _id: this._id },

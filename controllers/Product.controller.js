@@ -6,9 +6,7 @@ const Address = require("../models/Address.model");
 const ProductAnalytics = require("../models/ProductAnalytics.model");
 const Review = require("../models/Review.model");
 
-// ═══════════════════════════════════════════════════
-//  SHARED HELPERS
-// ═══════════════════════════════════════════════════
+// helper methods  and objects 
 
 /** Sanitize pagination params (clamped: page >= 1, 1 <= limit <= 50) */
 const paginate = (query) => {
